@@ -1,0 +1,59 @@
+# Netlify Configuration File for LGE Ventures
+
+# Build settings
+[build]
+command = "npm run build"
+functions = "netlify/functions"
+publish = ".next"
+
+# Environment variables
+[build.environment]
+NODE_ENV = "production"
+
+# Deploy preview settings
+[build.deploy-preview]
+command = "npm run build"
+
+# Production branch
+[build.production]
+command = "npm run build"
+
+# Redirects for single-page app behavior
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 404
+conditions = { Role = ["404"] }
+
+# Headers for security and caching
+[[headers]]
+for = "/*"
+[headers.values]
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+X-XSS-Protection = "1; mode=block"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Cache headers for static assets
+[[headers]]
+for = "/_next/static/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache headers for images
+[[headers]]
+for = "/public/*"
+[headers.values]
+Cache-Control = "public, max-age=86400"
+
+# Form settings - spam filtering
+[context.production]
+functions = "netlify/functions"
+
+# Capture form submissions for spam detection
+[[plugins]]
+package = "@netlify/plugin-forms"
+
+# Honeypot spam filtering (existing in the form)
+# This is enforced via the form's data-netlify-honeypot="bot-field" attribute

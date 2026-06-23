@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────
+   Design tokens — "warm grounded luxury"
+   Token NAMES are kept stable; values are retuned
+   to a warm ink + brass palette (no neon gold).
+   ─────────────────────────────────────────────── */
+@theme inline {
+  /* Surfaces (warm dark) */
+  --color-deep-black: #0E0B08;
+  --color-charcoal: #17120D;
+  --color-charcoal-light: #211A13;
+  --color-surface-elevated: #211A13;
+  --color-surface-border: #2C2218;
+
+  /* Accent (brass / champagne / bronze) */
+  --color-primary-gold: #C2A36B;
+  --color-bright-gold: #E4C988;
+  --color-muted-gold: #8A6A3C;
+  --color-dark-gold: #6E5530;
+
+  /* Text (warm) */
+  --color-warm-white: #F3EEE6;
+  --color-sand: #B6A992;
+  --color-clay: #7E7466;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Outfit", system-ui, -apple-system, sans-serif;
+
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --lge-black: #0E0B08;
+  --lge-espresso: #17120D;
+  --lge-cocoa: #211A13;
+  --lge-gold: #C2A36B;
+  --lge-gold-bright: #E4C988;
+  --lge-gold-dark: #6E5530;
+  --lge-bronze: #8A6A3C;
+  --lge-white: #F3EEE6;
+  --lge-sand: #B6A992;
+  --lge-clay: #7E7466;
+  --lge-border: #2C2218;
+  /* accent as rgb for easy alpha use */
+  --lge-gold-rgb: 194, 163, 107;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--lge-black);
+    color: var(--lge-white);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--lge-black);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--lge-gold-dark);
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--lge-bronze);
+  }
+
+  ::selection {
+    background-color: var(--lge-gold);
+    color: var(--lge-black);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lge-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ─── Typography ───────────────────────────── */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--lge-white);
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 5vw + 0.5rem, 5rem);
+    font-weight: 500;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.5vw + 0.5rem, 3.5rem);
+    font-weight: 500;
+  }
+
+  h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: clamp(1.2rem, 1.4vw + 0.5rem, 1.6rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    max-width: 62ch;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Utilities
+   ─────────────────────────────────────────────── */
+
+/* Eyebrow / kicker label */
+@utility label-caps {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lge-gold);
+}
+
+/* Accent word inside a headline — solid warm brass, no gradient */
+@utility accent-word {
+  color: var(--lge-gold);
+  font-style: italic;
+}
+
+/* Warm frosted panels (complete glass: blur + border + inner highlight) */
+@utility glass-panel {
+  background: rgba(33, 26, 19, 0.5);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border: 1px solid rgba(var(--lge-gold-rgb), 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.04);
+}
+
+@utility glass-panel-strong {
+  background: rgba(23, 18, 13, 0.72);
+  backdrop-filter: blur(28px) saturate(1.3);
+  -webkit-backdrop-filter: blur(28px) saturate(1.3);
+  border: 1px solid rgba(var(--lge-gold-rgb), 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.05);
+}
+
+/* Hairline divider that fades out */
+@utility rule-fade {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgba(var(--lge-gold-rgb), 0.45),
+    rgba(var(--lge-gold-rgb), 0)
+  );
+}
+
+/* Hex grid texture (recolored, very subtle) */
+@utility hex-grid-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'%3E%3Cpath d='M30 1 L55 14 L55 38 L30 51 L5 38 L5 14 Z' fill='none' stroke='%23C2A36B' stroke-width='0.5' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 60px 52px;
+}
+
+/* Hex clip */
+@utility hex-clip {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* Global fixed grain overlay (sits above everything, no pointer events) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Section depth gradients (recolored, warm) */
+.section-gradient-radial {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(var(--lge-gold-rgb), 0.05) 0%, transparent 70%),
+    var(--lge-black);
+}
+
+/* ─── Skip link ──────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 9999;
+  padding: 12px 24px;
+  background: var(--lge-gold);
+  color: var(--lge-black);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 0 0 4px 4px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* ─── Page curtain transitions (warm) ────────── */
+.page-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--lge-black);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+.page-transition-curtain-accent {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: var(--lge-bronze);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+/* ─── Reduced motion ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
