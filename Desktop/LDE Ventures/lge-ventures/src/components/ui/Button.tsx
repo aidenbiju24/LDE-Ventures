@@ -14,6 +14,7 @@ interface ButtonProps {
   className?: string;
   id?: string;
   ariaLabel?: string;
+  disabled?: boolean;
 }
 
 export default function Button({
@@ -26,6 +27,7 @@ export default function Button({
   className = "",
   id,
   ariaLabel,
+  disabled = false,
 }: ButtonProps) {
   const baseStyles =
     "relative inline-flex items-center justify-center gap-2.5 font-[family-name:var(--font-body)] font-semibold tracking-[0.06em] uppercase text-[0.8125rem] rounded-[3px] transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:translate-y-px";
@@ -69,6 +71,7 @@ export default function Button({
       className={combinedClasses}
       id={id}
       aria-label={ariaLabel}
+      disabled={disabled}
     >
       {children}
     </motion.button>
