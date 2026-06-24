@@ -1,7 +1,7 @@
 # Netlify configuration for Next.js (OpenNext adapter auto-detected at build time)
 
 [build]
-command = "npm run build"
+command = "npm ci && npm run build"
 
 [build.environment]
 NODE_VERSION = "22"
